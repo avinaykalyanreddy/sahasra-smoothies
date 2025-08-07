@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahasra Smoothies</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/avinaykalyanreddy/images/main/Sahasra.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script>
+    function block_form() {
+      let obj = document.body; // or document.getElementsByTagName("body")[0];
+      obj.style.display = "none";
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-section {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .table-section {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-label {
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      width: 100%;
+    }
+
+    th {
+      background-color: #343a40;
+      color: white;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container py-5">
+    <div class="nav-right">
+      <a href="{% url 'users:home' %}"  class="btn btn-primary">Home</a>
+
+    </div>
+    <h2 class="text-center mb-5">Sahasra Smoothies - Order Details</h2>
+
+    <!-- Form Section -->
+    <div class="form-section">
+          <form action="{% url 'users:process_billform'   %}" method="post">
+            {% csrf_token %}
+
+              <div class="mb-3">
+              <label for="name" class="form-label">Name </label>
+              <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="address" class="form-label">Delivery Address</label>
+              <input type="text" class="form-control" id="address" name="address" placeholder="Enter your address" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" onclick="block_form()">Submit Order</button>
+          </form>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-section mt-4">
+
+      <h4 class="mb-4">Cart Summary</h4>
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-striped align-middle text-center">
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for key, item in cart.items %}
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>£{{ item.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>£{{ item.total }}</td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="4">Your cart is empty.</td>
+              </tr>
+              {% endfor %}
+
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>£{{ total_price }}</td>
+            </tr>
+            </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

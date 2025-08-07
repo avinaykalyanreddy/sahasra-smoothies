@@ -1,0 +1,146 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahasra Smoothies</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/avinaykalyanreddy/images/main/Sahasra.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    header {
+      background-color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo-img {
+      height: 100px;
+      margin-right: 0.75rem;
+    }
+
+    .card-img-top {
+      height: 300px;
+      object-fit: fill;
+    }
+      .messages {
+    list-style: none;
+    padding: 10px;
+    width: 80%;
+    margin: 10px auto;
+    text-align: center;
+  }
+  .messages li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+  }
+  .success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+  .error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 6px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0,123,255,0.2);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="d-flex align-items-center">
+      <img src="https://raw.githubusercontent.com/avinaykalyanreddy/images/main/Sahasra.png" class="logo-img" alt="Sahasra Logo">
+      <h1 class="ms-3">Sahasra Smoothies </h1>
+    </div>
+
+
+    <div class="nav-right">
+      <a href="{% url 'users:show_items' %}"  class="btn btn-primary">Home</a>
+      <a href="{% url 'users:add_smoothie' %}"  class="btn btn-primary">Add Smoothie</a>
+      <a href="{% url 'users:total_users_orders' %}"  class="btn btn-primary">Orders</a>
+    </div>
+
+
+  </header>
+
+    <div>
+          <div>
+              {% if messages %}
+                <ul class="messages">
+                  {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+          </div>
+    </div>
+  <!-- Smoothie Cards -->
+  <div class="container my-4">
+
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          {% for item in items %}
+            <div class="card mb-4 shadow-sm">
+              <img src="{{ item.image }}" class="card-img-top" alt="Image of {{ item.name }}">
+              <div class="card-body">
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p class="card-text text-muted"><b>£</b>{{ item.price }}</p>
+                <p class="card-text">{{ item.description }}</p>
+              </div>
+
+                <div class="nav-right" style="margin:10px">
+                     <a href="{% url 'users:delete_smoothie' item.id %}"  class="btn btn-primary">Delete</a>
+                    <a  href="{% url 'users:update_smoothie' item.id %}" class="btn btn-primary">Update</a>
+                </div>
+
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+  </div>
+
+  {% block body %}
+
+  {% endblock %}
+
+
+
+</body>
+</html>

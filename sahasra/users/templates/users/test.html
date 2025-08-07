@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+  <style>
+    .fixed-right-card {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px; /* Adjust width as needed */
+  height: 100vh; /* Full viewport height */
+  background-color: white;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  overflow-y: auto; /* Scroll only if content overflows */
+  z-index: 1000; /* Ensure it stays above other elements */
+}
+
+  </style>
+</head>
+<body>
+<div class="fixed-right-card">
+  <h4>Your Cart</h4>
+  <p>Cart content goes here...</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+{% load static  %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahasra Smoothies</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/avinaykalyanreddy/images/main/Sahasra.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-blue: #007BFF;
+      --light-blue: #eaf4ff;
+      --text-dark: #333;
+      --text-light: #777;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f8f9fa;
+      color: var(--text-dark);
+    }
+
+    header {
+      background-color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-img {
+      height: 150px;
+      margin-right: 0.75rem;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-card {
+      flex: 1;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .hero-left {
+      background: linear-gradient(to bottom right, #d4ebff, #eaf4ff);
+    }
+
+    .hero-left h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-left p {
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .badges {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background-color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--primary-blue);
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .hero-right {
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .ratings {
+      font-size: 1.5rem;
+      color: gold;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-right p {
+      color: var(--text-dark);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+      }
+    }
+
+.fixed-right-card {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 300px;
+  height: calc(100vh - 40px);
+  background-color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 1000;
+  border-radius: 20px;
+
+  display: none;
+}
+
+/* Close button as a rounded rectangle */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background-color: #ff4d4f;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 6px; /* Rectangle with slightly rounded corners */
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.close-btn:hover {
+  background-color: #e60000;
+}
+
+  </style>
+</head>
+<body>
+      <aside>
+        <div class="fixed-right-card" id="rightcartbar">
+          <button onclick="cartclose()" class="close-btn">close ×</button>
+          <h4>Your Cart</h4>
+
+          <div id="cart-items"></div>
+
+          <div id="cart-total-price" style="margin-top: 20px; font-weight: bold;">
+            Total: £0
+          </div>
+
+          <div>
+                <button onclick="checkoutCart()" class="btn btn-success mt-3">Check out</button>
+
+                <form id="checkout-form" method="POST" action="{% url 'users:checkout' %}" style="display: none;">
+                  {% csrf_token %}
+                  <input type="hidden" name="cart_data" id="cart-data-input">
+                </form>
+
+
+          </div>
+
+        </div>
+      </aside>
+
+
+
+  <!-- Header -->
+  <header>
+    <div class="logo-title">
+      <img src="https://raw.githubusercontent.com/avinaykalyanreddy/images/main/Sahasra.png" alt="Sahasra Logo" class="logo-img" />
+      <h1>Sahasra Smoothies</h1>
+    </div>
+
+    <div class="nav-right">
+      <div class="cart-open" >
+        <button  onclick="opencart()" style="padding:10px; border:None" > 🛒 Cart (<span id="cart-total">0</span>)
+
+        </button> </div>
+    </div>
+
+
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="hero">
+      <!-- Left Card -->
+      <div class="hero-card hero-left">
+        <h1>Fresh. Cold. Delicious. 🍓</h1>
+        <p>Order handcrafted smoothies made with real fruit and no junk. Ready in minutes.</p>
+        <div class="badges">
+          <div class="badge">Free delivery over £10</div>
+          <div class="badge">No added sugar</div>
+          <div class="badge">Vegan options</div>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="hero-card hero-right">
+        <div class="ratings">⭐⭐⭐⭐⭐</div>
+        <p><strong>Loved by thousands of smoothie fans</strong><br />
+          Fast delivery · Great taste · Real fruit</p>
+      </div>
+    </div>
+
+
+  </main>
+
+
+
+  {% block body %}
+
+  {% endblock %}
+
+
+
+</body>
+</html>

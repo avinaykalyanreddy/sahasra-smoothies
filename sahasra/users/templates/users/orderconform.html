@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sahasra Smoothies - Order Confirmation</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f6f6f6; padding: 20px;">
+
+  <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; padding: 30px; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+
+    <h2 style="color: #4CAF50; text-align: center;">🍓 Sahasra Smoothies - Order Confirmation 🥤</h2>
+
+    <p>Hi <strong>{{ user_name }}</strong>,</p>
+
+    <p>We're thrilled to let you know that your smoothie order has been successfully received and is being prepared with care! ✨</p>
+
+    <h3 style="margin-top: 30px;">🧾 Your Order Details</h3>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+      <thead>
+        <tr style="background-color: #4CAF50; color: white;">
+          <th style="padding: 10px; border: 1px solid #ddd;">Name</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Price</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Quantity</th>
+          <th style="padding: 10px; border: 1px solid #ddd;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for key, item in cart.items %}
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd;">{{ item.name }}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">£{{ item.price }}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">{{ item.quantity }}</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">£{{ item.total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" style="padding: 10px; border: 1px solid #ddd; text-align: center;">Your cart is empty.</td>
+        </tr>
+        {% endfor %}
+
+        <tr style="background-color: #f2f2f2;">
+          <td colspan="3" style="padding: 10px; text-align: right; font-weight: bold; border: 1px solid #ddd;">Grand Total</td>
+          <td style="padding: 10px; border: 1px solid #ddd;"><strong>£{{ total_price }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top: 30px;">🚚 Delivery</h3>
+    <p>🎁 <strong>Free delivery</strong> on orders above £10</p>
+
+    <p>Your smoothies will be delivered to:</p>
+    <p style="background-color: #f2f2f2; padding: 10px; border-left: 4px solid #4CAF50;"><strong>{{ address }}</strong></p>
+
+    <p>📞 <strong> <b>+44 7988 545753</b>  </strong></p>
+
+    <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
+
+    <p>If you have any questions or want to make changes to your order, feel free to reply to this email or call us directly.</p>
+
+    <p>Stay healthy & refreshed! 💧</p>
+
+    <p style="margin-top: 30px;">
+      With love,<br>
+      <strong>The Sahasra Smoothies Team 💚</strong>
+    </p>
+
+    <p style="font-size: 12px; color: #777; margin-top: 40px;">
+      You’re receiving this email because you placed an order with Sahasra Smoothies.<br>
+      For any queries, contact us at <a href="mailto:support@sahasrasmoothies.com" style="color: #4CAF50;">support@sahasrasmoothies.com</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

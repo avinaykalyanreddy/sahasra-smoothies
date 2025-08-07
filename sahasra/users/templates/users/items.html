@@ -1,0 +1,160 @@
+{% extends "users/base.html" %}
+{% load static %}
+{% block body %}
+<div class="container mt-4">
+  <h2 class="mb-4">Best Sellers</h2>
+
+  {% if items %}
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+      {% for item in items %}
+        <div class="col">
+
+            <div class="card h-100 shadow-sm">
+              <img src="{{ item.image }}" class="card-img-top" alt="Image of {{ item.name }}">
+
+                <div class="card-body d-flex flex-column">
+
+                  <h5 class="card-title">{{ item.name }}</h5>
+                  <p class="card-text">{{ item.description }}</p>
+                  <p class="card-text fw-bold">£{{ item.price }}</p>
+
+                <a class="btn btn-primary mt-auto"
+                   onclick="addToCart({{ item.id }}, '{{ item.name }}', {{ item.price }})">
+                   Add to Cart
+                </a>
+
+
+                </div>
+            </div>
+
+        </div>
+      {% endfor %}
+
+
+    </div>
+  {% else %}
+    <h3 class="text-muted">Smoothies Coming Soon</h3>
+  {% endif %}
+</div>
+      <script>
+           let cart = {};
+
+
+
+      function addToCart(id, name, price) {
+            if (cart[id]) {
+                cart[id].quantity += 1;
+            } else {
+                cart[id] = {
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                };
+            }
+            updateCartTotal();
+
+            updateCartTotalPrice();
+
+        }
+
+      function updateCartTotal() {
+          let total = 0;
+          for (let id in cart) {
+              total += cart[id].quantity;
+          }
+          document.getElementById("cart-total").textContent = total;
+      }
+
+
+
+       function opencart() {
+    const obj = document.getElementById("rightcartbar");
+    obj.style.display = "block";
+
+    const parentdiv = document.getElementById("cart-items");
+    parentdiv.innerHTML = ""; // Clear old items
+
+    for (let itemId in cart) {
+        const item = cart[itemId];
+
+        // Create a wrapper div
+        const itemDiv = document.createElement("div");
+        itemDiv.style.marginBottom = "10px";
+        itemDiv.style.borderBottom = "1px solid #ccc";
+        itemDiv.style.paddingBottom = "10px";
+
+        // Show item name and price
+        const itemInfo = document.createElement("div");
+        itemInfo.textContent = `${item.name} - £${item.price} x ${item.quantity}`;
+        itemDiv.appendChild(itemInfo);
+
+        // Controls ( + / - )
+        const controls = document.createElement("div");
+
+        const incBtn = document.createElement("button");
+        incBtn.textContent = "+";
+        incBtn.style.marginRight = "5px";
+        incBtn.onclick = function () {
+            cart[itemId].quantity += 1;
+            updateCartTotal();
+            opencart(); // Refresh cart UI
+        };
+
+        const decBtn = document.createElement("button");
+        decBtn.textContent = "-";
+        decBtn.onclick = function () {
+            cart[itemId].quantity -= 1;
+
+            if (cart[itemId].quantity === 0) {
+                delete cart[itemId]; // Remove item if quantity is 0
+            }
+
+            updateCartTotal();
+            opencart(); // Refresh cart UI
+        };
+
+        controls.appendChild(incBtn);
+        controls.appendChild(decBtn);
+
+        itemDiv.appendChild(controls);
+        parentdiv.appendChild(itemDiv);
+    }
+
+    updateCartTotalPrice();
+
+}
+
+
+
+
+
+    function cartclose() {
+    const obj = document.getElementById("rightcartbar");
+    obj.style.display = "none";
+}
+
+        function updateCartTotalPrice() {
+    let total = 0;
+    for (let id in cart) {
+        total += cart[id].price * cart[id].quantity;
+    }
+        document.getElementById("cart-total-price").textContent = `Total: £${total.toFixed(2)}`;
+    }
+
+      function checkoutCart() {
+        // Convert cart to JSON
+        const cartJson = JSON.stringify(cart);
+
+        // Set value in hidden input
+        document.getElementById("cart-data-input").value = cartJson;
+
+        // Submit the form
+        document.getElementById("checkout-form").submit();
+      }
+
+      </script>
+{% endblock %}
+
+
